@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07111f" />
+  <title>GUARDIAN 3D | Manhole Monitoring</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">G3</div>
+        <div><strong>GUARDIAN <span>3D</span></strong><small>UNDERGROUND SAFETY</small></div>
+      </div>
+      <div class="nav-label">WORKSPACE</div>
+      <a class="nav-item active" href="#overview"><span>▦</span> Overview</a>
+      <a class="nav-item" href="#sensors"><span>⌁</span> Sensor monitoring</a>
+      <a class="nav-item" href="#alerts"><span>⚑</span> Alerts <b class="nav-count" id="alertCount">0</b></a>
+      <div class="sidebar-bottom">
+        <div class="system-card">
+          <div class="system-dot"></div>
+          <div><strong>System status</strong><small id="sidebarConnection">Demo mode</small></div>
+        </div>
+        <small class="sidebar-foot">GUARDIAN 3D · IoT CONSOLE</small>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+        <div>
+          <div class="eyebrow">MONITORING CENTER / OVERVIEW</div>
+          <h1>Manhole Monitoring</h1>
+        </div>
+        <div class="top-actions">
+          <div class="connection-pill" id="connectionPill"><i></i><span id="connectionText">DEMO MODE</span></div>
+          <div class="avatar">G</div>
+        </div>
+      </header>
+
+      <section class="welcome-row">
+        <div>
+          <h2>Underground safety overview</h2>
+          <p>Monitor environmental conditions and manhole status in real time.</p>
+        </div>
+        <div class="last-update">LAST UPDATE <strong id="lastUpdate">Waiting for data</strong></div>
+      </section>
+
+      <section class="stats-grid" id="sensors">
+        <article class="sensor-card cover-card">
+          <div class="card-top"><span class="sensor-icon">↗</span><span class="tag neutral" id="coverTag">DEMO</span></div>
+          <p class="card-label">MANHOLE COVER</p>
+          <div class="big-status" id="coverStatus">CLOSED</div>
+          <div class="metric-sub"><span id="coverDistance">5.0 cm</span><span>Measured distance</span></div>
+          <div class="card-bottom"><span class="status-dot" id="coverDot"></span><span id="coverNote">Cover appears closed</span></div>
+        </article>
+
+        <article class="sensor-card water-card">
+          <div class="card-top"><span class="sensor-icon">≈</span><span class="tag good" id="waterTag">NORMAL</span></div>
+          <p class="card-label">WATER LEVEL</p>
+          <div class="metric-line"><strong id="waterLevel">35%</strong><span>of manhole depth</span></div>
+          <div class="water-track"><div class="water-fill" id="waterFill" style="width:35%"></div></div>
+          <div class="metric-sub"><span id="waterDistance">6.5 cm</span><span>Sensor-to-water distance</span></div>
+          <div class="card-bottom"><span class="status-dot good-dot"></span><span id="waterNote">Water level within configured range</span></div>
+        </article>
+
+        <article class="sensor-card">
+          <div class="card-top"><span class="sensor-icon">℃</span><span class="tag good" id="tempTag">NORMAL</span></div>
+          <p class="card-label">TEMPERATURE</p>
+          <div class="metric-line"><strong id="temperature">28.0°</strong><span>Celsius</span></div>
+          <div class="sparkline"><span style="height:35%"></span><span style="height:48%"></span><span style="height:42%"></span><span style="height:65%"></span><span style="height:52%"></span><span style="height:76%"></span><span style="height:61%"></span><span style="height:70%"></span></div>
+          <div class="metric-sub"><span id="humidity">70% humidity</span><span>DHT11</span></div>
+          <div class="card-bottom"><span class="status-dot good-dot"></span><span id="tempNote">Environmental reading received</span></div>
+        </article>
+
+        <article class="sensor-card gas-card">
+          <div class="card-top"><span class="sensor-icon">⌁</span><span class="tag neutral" id="gasTag">RAW VALUE</span></div>
+          <p class="card-label">MQ-135 GAS SENSOR</p>
+          <div class="metric-line"><strong id="gasRaw">125</strong><span>raw ADC</span></div>
+          <div class="gas-track"><div class="gas-fill" id="gasFill" style="width:12.5%"></div></div>
+          <div class="metric-sub"><span id="gasVoltage">0.40 V (example)</span><span>Analog signal</span></div>
+          <div class="card-bottom"><span class="status-dot"></span><span id="gasNote">Raw sensor output only</span></div>
+        </article>
+      </section>
+
+      <section class="lower-grid">
+        <article class="panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">LIVE TELEMETRY</p><h3>Sensor readings</h3></div>
+            <span class="live-label"><i></i> LIVE FEED</span>
+          </div>
+          <div class="reading-list">
+            <div class="reading-row"><div class="reading-name"><span class="mini-icon">↗</span><div><strong>Cover distance</strong><small>Ultrasonic sensor 1</small></div></div><strong id="tableCover">5.0 cm</strong></div>
+            <div class="reading-row"><div class="reading-name"><span class="mini-icon">≈</span><div><strong>Water distance</strong><small>Ultrasonic sensor 2</small></div></div><strong id="tableWater">6.5 cm</strong></div>
+            <div class="reading-row"><div class="reading-name"><span class="mini-icon">℃</span><div><strong>Temperature</strong><small>DHT11</small></div></div><strong id="tableTemp">28.0 °C</strong></div>
+            <div class="reading-row"><div class="reading-name"><span class="mini-icon">◌</span><div><strong>Humidity</strong><small>DHT11</small></div></div><strong id="tableHumidity">70%</strong></div>
+            <div class="reading-row"><div class="reading-name"><span class="mini-icon">⌁</span><div><strong>MQ-135 output</strong><small>Uncalibrated raw value</small></div></div><strong id="tableGas">125</strong></div>
+          </div>
+          <p class="panel-note">Readings shown here are illustrative until a live device is connected.</p>
+        </article>
+
+        <article class="panel alerts-panel" id="alerts">
+          <div class="panel-heading">
+            <div><p class="eyebrow">EVENT LOG</p><h3>Recent alerts</h3></div>
+            <span class="alert-count" id="alertCountPanel">0 EVENTS</span>
+          </div>
+          <div id="alertList" class="alert-list">
+            <div class="empty-state"><span>✓</span><strong>No active alerts</strong><small>System events will appear here.</small></div>
+          </div>
+        </article>
+      </section>
+
+      <footer class="footer">
+        <span>GUARDIAN 3D <b>•</b> Underground manhole monitoring</span>
+        <span id="dataMode">DEMO DATA · NOT CONNECTED TO HARDWARE</span>
+      </footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
